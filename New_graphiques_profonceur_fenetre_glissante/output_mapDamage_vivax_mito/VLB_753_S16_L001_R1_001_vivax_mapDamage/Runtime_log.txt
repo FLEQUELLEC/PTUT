@@ -1,0 +1,23 @@
+2025-05-11 20:00:35,105 mapdamage.main INFO Started with the command: /usr/local/bin/mapDamage -i RG_files/VLB_753_S16_L001_R1_001_vivax_RG.mapDamage.bam -r P_vivax.fna -d output_mapDamage_vivax_mito/VLB_753_S16_L001_R1_001_vivax_mapDamage
+2025-05-11 20:00:35,106 mapdamage.reader INFO Found 1 libraries in BAM file
+2025-05-11 20:00:35,107 mapdamage.seq WARNING FASTA file contains extra sequences:
+2025-05-11 20:00:35,107 mapdamage.seq WARNING  - NC_009917.1 = 3004884 bp
+2025-05-11 20:00:35,107 mapdamage.seq WARNING  - NC_009907.1 = 755035 bp
+2025-05-11 20:00:35,108 mapdamage.seq WARNING  - NC_009911.1 = 1033388 bp
+2025-05-11 20:00:35,108 mapdamage.seq WARNING  - NC_009914.1 = 1923364 bp
+2025-05-11 20:00:35,108 mapdamage.seq WARNING  - NC_009908.2 = 1011127 bp
+2025-05-11 20:00:35,108 mapdamage.seq WARNING  - NC_009912.1 = 1497819 bp
+2025-05-11 20:00:35,108 mapdamage.seq WARNING  - NC_009909.1 = 876622 bp
+2025-05-11 20:00:35,109 mapdamage.seq WARNING  - NC_009915.1 = 1419739 bp
+2025-05-11 20:00:35,109 mapdamage.seq WARNING  - NC_009913.1 = 1678596 bp
+2025-05-11 20:00:35,109 mapdamage.seq WARNING  - NC_009918.1 = 2031768 bp
+2025-05-11 20:00:35,110 mapdamage.seq WARNING  - NC_009906.1 = 830022 bp
+2025-05-11 20:00:35,110 mapdamage.seq WARNING  - NC_009916.1 = 2067354 bp
+2025-05-11 20:00:35,112 mapdamage.seq WARNING  - NC_009919.1 = 3120417 bp
+2025-05-11 20:00:35,112 mapdamage.seq WARNING  - NC_009910.1 = 1370936 bp
+2025-05-11 20:00:35,113 mapdamage.main INFO Reading from 'RG_files/VLB_753_S16_L001_R1_001_vivax_RG.mapDamage.bam'
+2025-05-11 20:00:35,114 mapdamage.main INFO Writing results to 'output_mapDamage_vivax_mito/VLB_753_S16_L001_R1_001_vivax_mapDamage/'
+2025-05-11 20:00:35,134 mapdamage.rscript INFO Saving misincorporation plot to '/home/antonin/Data/output_mapDamage_vivax_mito/VLB_753_S16_L001_R1_001_vivax_mapDamage/Fragmisincorporation_plot.pdf'
+2025-05-11 20:00:36,055 mapdamage.rscript INFO Saving length distribution plot to '/home/antonin/Data/output_mapDamage_vivax_mito/VLB_753_S16_L001_R1_001_vivax_mapDamage/Length_plot.pdf'
+2025-05-11 20:00:36,857 mapdamage.statistics ERROR Insufficient data in 'misincorporation.txt'; cannot perform Bayesian computation
+2025-05-11 20:00:36,858 mapdamage.main INFO Successful run

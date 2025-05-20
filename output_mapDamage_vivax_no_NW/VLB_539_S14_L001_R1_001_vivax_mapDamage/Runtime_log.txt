@@ -1,0 +1,31 @@
+2025-04-14 05:11:29,666 mapdamage.main INFO Started with the command: /usr/local/bin/mapDamage -i RG_files/VLB_539_S14_L001_R1_001_vivax_RG.mapDamage.bam -r P_vivax.fna -d output_mapDamage_vivax/VLB_539_S14_L001_R1_001_vivax_mapDamage
+2025-04-14 05:11:29,668 mapdamage.reader INFO Found 1 libraries in BAM file
+2025-04-14 05:11:29,670 mapdamage.main INFO Reading from 'RG_files/VLB_539_S14_L001_R1_001_vivax_RG.mapDamage.bam'
+2025-04-14 05:11:29,671 mapdamage.main INFO Writing results to 'output_mapDamage_vivax/VLB_539_S14_L001_R1_001_vivax_mapDamage/'
+2025-04-14 05:11:29,681 mapdamage.rscript INFO Saving misincorporation plot to '/home/antonin/Data/output_mapDamage_vivax/VLB_539_S14_L001_R1_001_vivax_mapDamage/Fragmisincorporation_plot.pdf'
+2025-04-14 05:11:30,414 mapdamage.rscript INFO Saving length distribution plot to '/home/antonin/Data/output_mapDamage_vivax/VLB_539_S14_L001_R1_001_vivax_mapDamage/Length_plot.pdf'
+2025-04-14 05:11:30,984 mapdamage.statistics WARNING DNA damage levels are too low, the Bayesian computation should not be performed (0.000000 < 0.01)
+2025-04-14 05:11:31,048 mapdamage.rscript INFO Performing Bayesian estimates
+2025-04-14 05:11:32,544 mapdamage.rscript INFO Compiling C++ extension. This may take a moment ..
+2025-04-14 05:11:38,654 mapdamage.rscript INFO Compilation of C++ extension completed
+2025-04-14 05:11:38,705 mapdamage.rscript INFO Warning, To few substitutions to assess the nick frequency, using constant nick frequency instead
+2025-04-14 05:11:38,775 mapdamage.rscript INFO Starting grid search, starting from random values
+2025-04-14 05:12:06,624 mapdamage.rscript INFO Adjusting the proposal variance iteration  1
+2025-04-14 05:13:05,462 mapdamage.rscript INFO Adjusting the proposal variance iteration  2
+2025-04-14 05:14:04,792 mapdamage.rscript INFO Adjusting the proposal variance iteration  3
+2025-04-14 05:15:04,698 mapdamage.rscript INFO Adjusting the proposal variance iteration  4
+2025-04-14 05:16:04,429 mapdamage.rscript INFO Adjusting the proposal variance iteration  5
+2025-04-14 05:16:59,978 mapdamage.rscript INFO Adjusting the proposal variance iteration  6
+2025-04-14 05:17:54,166 mapdamage.rscript INFO Adjusting the proposal variance iteration  7
+2025-04-14 05:18:43,834 mapdamage.rscript INFO Adjusting the proposal variance iteration  8
+2025-04-14 05:19:28,027 mapdamage.rscript INFO Adjusting the proposal variance iteration  9
+2025-04-14 05:20:13,068 mapdamage.rscript INFO Adjusting the proposal variance iteration  10
+2025-04-14 05:20:54,862 mapdamage.rscript INFO Done burning, starting the iterations
+2025-04-14 05:23:49,421 mapdamage.rscript INFO Done with the iterations, finishing up
+2025-04-14 05:23:49,439 mapdamage.rscript INFO Writing and plotting to files
+2025-04-14 05:25:28,975 mapdamage.rscript INFO Messages d'avis :
+2025-04-14 05:25:28,975 mapdamage.rscript INFO 1: Removed 1 row containing missing values or values outside the scale range
+2025-04-14 05:25:28,976 mapdamage.rscript INFO (`geom_point()`).
+2025-04-14 05:25:28,976 mapdamage.rscript INFO 2: Removed 3 rows containing missing values or values outside the scale range
+2025-04-14 05:25:28,977 mapdamage.rscript INFO (`geom_point()`).
+2025-04-14 05:25:29,025 mapdamage.main INFO Successful run

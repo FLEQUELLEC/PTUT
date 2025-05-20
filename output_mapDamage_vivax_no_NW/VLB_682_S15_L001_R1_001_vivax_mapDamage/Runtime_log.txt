@@ -1,0 +1,25 @@
+2025-04-14 05:25:32,568 mapdamage.main INFO Started with the command: /usr/local/bin/mapDamage -i RG_files/VLB_682_S15_L001_R1_001_vivax_RG.mapDamage.bam -r P_vivax.fna -d output_mapDamage_vivax/VLB_682_S15_L001_R1_001_vivax_mapDamage
+2025-04-14 05:25:32,574 mapdamage.reader INFO Found 1 libraries in BAM file
+2025-04-14 05:25:32,576 mapdamage.main INFO Reading from 'RG_files/VLB_682_S15_L001_R1_001_vivax_RG.mapDamage.bam'
+2025-04-14 05:25:32,576 mapdamage.main INFO Writing results to 'output_mapDamage_vivax/VLB_682_S15_L001_R1_001_vivax_mapDamage/'
+2025-04-14 05:25:32,613 mapdamage.rscript INFO Saving misincorporation plot to '/home/antonin/Data/output_mapDamage_vivax/VLB_682_S15_L001_R1_001_vivax_mapDamage/Fragmisincorporation_plot.pdf'
+2025-04-14 05:25:33,419 mapdamage.rscript INFO Saving length distribution plot to '/home/antonin/Data/output_mapDamage_vivax/VLB_682_S15_L001_R1_001_vivax_mapDamage/Length_plot.pdf'
+2025-04-14 05:25:34,208 mapdamage.rscript INFO Performing Bayesian estimates
+2025-04-14 05:25:36,158 mapdamage.rscript INFO Compiling C++ extension. This may take a moment ..
+2025-04-14 05:25:42,309 mapdamage.rscript INFO Compilation of C++ extension completed
+2025-04-14 05:25:42,362 mapdamage.rscript INFO Warning, To few substitutions to assess the nick frequency, using constant nick frequency instead
+2025-04-14 05:25:42,420 mapdamage.rscript INFO Starting grid search, starting from random values
+2025-04-14 05:26:18,639 mapdamage.rscript INFO Adjusting the proposal variance iteration  1
+2025-04-14 05:27:19,391 mapdamage.rscript INFO Adjusting the proposal variance iteration  2
+2025-04-14 05:28:19,252 mapdamage.rscript INFO Adjusting the proposal variance iteration  3
+2025-04-14 05:29:16,981 mapdamage.rscript INFO Adjusting the proposal variance iteration  4
+2025-04-14 05:30:11,777 mapdamage.rscript INFO Adjusting the proposal variance iteration  5
+2025-04-14 05:31:06,034 mapdamage.rscript INFO Adjusting the proposal variance iteration  6
+2025-04-14 05:31:57,688 mapdamage.rscript INFO Adjusting the proposal variance iteration  7
+2025-04-14 05:32:48,780 mapdamage.rscript INFO Adjusting the proposal variance iteration  8
+2025-04-14 05:33:37,484 mapdamage.rscript INFO Adjusting the proposal variance iteration  9
+2025-04-14 05:34:25,850 mapdamage.rscript INFO Adjusting the proposal variance iteration  10
+2025-04-14 05:35:14,085 mapdamage.rscript INFO Done burning, starting the iterations
+2025-04-14 05:39:08,858 mapdamage.rscript INFO Done with the iterations, finishing up
+2025-04-14 05:39:08,859 mapdamage.rscript INFO Writing and plotting to files
+2025-04-14 05:40:29,395 mapdamage.main INFO Successful run
