@@ -1,9 +1,0 @@
-2025-04-13 21:16:51,171 mapdamage.main INFO Started with the command: /usr/local/bin/mapDamage -i RG_files/TBL_1205_S17_L001_R1_001_vivax_RG.mapDamage.bam -r P_vivax.fna -d output_mapDamage_vivax/TBL_1205_S17_L001_R1_001_vivax_mapDamage
-2025-04-13 21:16:51,173 mapdamage.reader INFO Found 1 libraries in BAM file
-2025-04-13 21:16:51,175 mapdamage.main INFO Reading from 'RG_files/TBL_1205_S17_L001_R1_001_vivax_RG.mapDamage.bam'
-2025-04-13 21:16:51,175 mapdamage.main INFO Writing results to 'output_mapDamage_vivax/TBL_1205_S17_L001_R1_001_vivax_mapDamage/'
-2025-04-13 21:16:51,180 mapdamage.rscript INFO Saving misincorporation plot to '/home/antonin/Data/output_mapDamage_vivax/TBL_1205_S17_L001_R1_001_vivax_mapDamage/Fragmisincorporation_plot.pdf'
-2025-04-13 21:16:51,920 mapdamage.rscript INFO Saving length distribution plot to '/home/antonin/Data/output_mapDamage_vivax/TBL_1205_S17_L001_R1_001_vivax_mapDamage/Length_plot.pdf'
-2025-04-13 21:16:52,297 mapdamage.rscript INFO No length distributions are available; cannot plot lengths!
-2025-04-13 21:16:52,333 mapdamage.statistics ERROR Insufficient data in 'misincorporation.txt'; cannot perform Bayesian computation
-2025-04-13 21:16:52,334 mapdamage.main INFO Successful run

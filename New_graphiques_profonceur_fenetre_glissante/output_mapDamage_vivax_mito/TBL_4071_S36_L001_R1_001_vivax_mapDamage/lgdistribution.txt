@@ -1,4 +1,0 @@
-Sample	Library	Std	Kind	Length	Occurences
-mon_echantillon	lib1	+	se	32	1
-mon_echantillon	lib1	-	se	31	1
-mon_echantillon	lib1	-	se	34	1
