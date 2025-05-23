@@ -1,96 +1,114 @@
 # Description des scripts du projet
 
-Ce document présente brièvement le rôle et le fonctionnement de chaque script inclus dans ce projet. Les scripts sont organisés par langage et usage.
+Ce fichier présente chaque script inclus dans le projet, leur rôle et leur fonctionnement principal. Les scripts sont classés par langage.
 
 ---
 
 ## Scripts Bash
 
-### 1. `algn_human.sh`
-- **But** : Effectuer l’alignement de fichiers FASTQ sur trois génomes de référence (Plasmodium vivax, Plasmodium falciparum, humain) à l’aide de BWA et Samtools.
+### `tview.sh`
+- **But** : Générer une vue textuelle alignée d’une position donnée sur un génome de référence pour plusieurs fichiers BAM.
 - **Fonctionnement** :
-  - Parcourt tous les fichiers `.truncated` du dossier courant.
-  - Réalise l’alignement sur chaque génome.
-  - Génère des fichiers BAM pour chaque alignement.
-  - Compte le nombre de lectures alignées pour chaque génome et consigne les résultats dans un fichier texte.
-- **Usage** : Analyse comparative des taux d’alignement sur différents génomes[2].
-
-### 2. `ali_con.sh`
-- **But** : Réaliser un alignement compétitif sur un génome concaténé (P. vivax + P. falciparum).
-- **Fonctionnement** :
-  - Concatène les deux génomes de référence si besoin.
-  - Indexe le génome concaténé.
-  - Aligne chaque fichier `.truncated` sur ce génome.
-  - Compte le nombre de lectures alignées sur chaque partie du génome concaténé.
-  - Résume les résultats dans un fichier texte.
-- **Usage** : Détermination de la spécificité d’alignement dans un contexte compétitif[3].
-
-### 3. `alignement_strict.sh`
-- **But** : Alignement strict des fichiers FASTQ sur les génomes de P. vivax et P. falciparum.
-- **Fonctionnement** :
-  - Aligne chaque fichier sur les deux génomes séparément.
-  - Filtre les alignements par qualité.
-  - Compte les lectures alignées pour chaque génome.
-  - Résume les résultats dans un fichier texte.
-- **Usage** : Analyse comparative stricte entre deux espèces[4].
-
-### 4. `alignement_strict_cat.sh`
-- **But** : Alignement sur un génome concaténé et filtrage des alignements par espèce.
-- **Fonctionnement** :
-  - Aligne chaque fichier sur un génome combiné.
-  - Trie, filtre et indexe les fichiers BAM.
-  - Compte les alignements spécifiques à chaque espèce.
-  - Résume les résultats dans un fichier texte.
-- **Usage** : Analyse fine de la répartition des alignements entre deux espèces dans un même fichier de référence[5].
-
-### 5. `alignement2.sh`
-- **But** : Alignement sur P. vivax avec filtrage par qualité et suppression des doublons.
-- **Fonctionnement** :
-  - Aligne chaque fichier sur P. vivax.
-  - Filtre les alignements par score.
-  - Trie et supprime les doublons dans les fichiers BAM.
-- **Usage** : Préparation de données alignées nettoyées pour analyses ultérieures[6].
-
-### 6. `couv.sh` et `couverture.sh`
-- **But** : Calculer la profondeur et la couverture des alignements pour chaque fichier BAM traité.
-- **Fonctionnement** :
-  - Pour chaque fichier BAM dédupliqué, génère un fichier de profondeur (`depth.txt`) et de couverture (`coverage.txt`) à l’aide de Samtools.
-- **Usage** : Analyse quantitative de la couverture de séquençage[7][9].
-
-### 7. `couv_mito.sh`
-- **But** : Calculer la profondeur et la couverture spécifiques au chromosome mitochondrial.
-- **Fonctionnement** :
-  - Pour une liste définie de fichiers BAM, extrait la profondeur et la couverture sur le chromosome mitochondrial uniquement.
-- **Usage** : Analyse ciblée sur l’ADN mitochondrial[8].
+  - Utilise `samtools tview` pour afficher l’alignement à une position précise.
+  - Traite plusieurs fichiers BAM et sauvegarde les sorties dans un dossier dédié.
+  - Crée le dossier de sortie si besoin.
+- **Usage** : Inspection visuelle rapide de l’alignement à une position génomique donnée pour plusieurs échantillons[1].
 
 ---
 
-## Script R
-
-### 8. `graph_coverage.r`
-- **But** : Générer des graphiques de la profondeur de séquençage par chromosome à partir des fichiers de couverture.
+### `nb_reads.sh`
+- **But** : Compter le nombre de lectures (reads) dans chaque fichier `.truncated` du répertoire courant.
 - **Fonctionnement** :
-  - Parcourt les fichiers de couverture générés précédemment.
-  - Pour chaque fichier, extrait les données des 14 chromosomes.
-  - Crée un graphique en barres de la profondeur moyenne par chromosome.
-  - Sauvegarde chaque graphique au format PNG.
-- **Usage** : Visualisation de la distribution de la couverture de séquençage par chromosome[1].
+  - Utilise `seqkit stats` pour obtenir le nombre de lectures.
+  - Résume les résultats dans un fichier texte.
+  - Crée le dossier de sortie si besoin.
+- **Usage** : Quantification rapide du nombre de lectures par échantillon[2].
+
+---
+
+### `ali_con.sh`
+- **But** : Effectuer un alignement compétitif sur un génome concaténé (P. vivax + P. falciparum) et compter les alignements spécifiques à chaque espèce.
+- **Fonctionnement** :
+  - Concatène les deux génomes de référence si besoin et les indexe.
+  - Aligne chaque fichier `.truncated` sur le génome concaténé avec BWA.
+  - Compte les alignements pour chaque espèce et résume les résultats.
+- **Usage** : Analyse de la spécificité d’alignement dans un contexte compétitif[8].
+
+---
+
+### `alignement_strict.sh`
+- **But** : Aligner chaque fichier `.truncated` sur les génomes de P. vivax et P. falciparum séparément, avec filtrage par qualité.
+- **Fonctionnement** :
+  - Aligne chaque fichier sur chaque génome avec BWA.
+  - Filtre les alignements par score de qualité.
+  - Compte les lectures alignées pour chaque espèce.
+  - Résume les résultats dans un fichier texte.
+- **Usage** : Comparaison stricte de l’alignement entre deux espèces[9].
+
+---
+
+### `alignement2.sh`
+- **But** : Aligner les fichiers sur P. vivax avec filtrage par qualité et suppression des doublons.
+- **Fonctionnement** :
+  - Aligne chaque fichier sur P. vivax.
+  - Filtre les alignements par score.
+  - Trie et déduplique les fichiers BAM.
+- **Usage** : Préparation de fichiers BAM propres pour analyses ultérieures[10].
+
+---
+
+### `couv.sh`
+- **But** : Calculer la profondeur et la couverture de séquençage pour chaque fichier BAM dédupliqué.
+- **Fonctionnement** :
+  - Utilise `samtools depth` et `samtools coverage` sur chaque fichier BAM.
+  - Génère des fichiers de résultats pour chaque échantillon.
+- **Usage** : Analyse quantitative de la couverture de séquençage[7].
+
+---
+
+### `couv_mito.sh`
+- **But** : Calculer la profondeur et la couverture spécifiques au chromosome mitochondrial pour chaque fichier BAM.
+- **Fonctionnement** :
+  - Utilise `samtools depth` et `samtools coverage` restreints au chromosome mitochondrial.
+  - Génère des fichiers dédiés pour chaque échantillon.
+- **Usage** : Analyse ciblée sur l’ADN mitochondrial[6].
+
+---
+
+## Scripts R
+
+### `graph_prof.r`
+- **But** : Générer des graphiques de la profondeur de séquençage (moyenne glissante) pour chaque fichier de profondeur.
+- **Fonctionnement** :
+  - Lit les fichiers de profondeur générés par `samtools depth`.
+  - Calcule une moyenne glissante sur la couverture.
+  - Génère et sauvegarde un graphique par échantillon.
+- **Usage** : Visualisation fine de la profondeur de séquençage le long du génome[3].
+
+---
+
+### `graph_coverage.r`
+- **But** : Générer des graphiques de la profondeur moyenne de séquençage par chromosome.
+- **Fonctionnement** :
+  - Lit les fichiers de couverture générés par `samtools coverage`.
+  - Génère un graphique en barres pour la profondeur moyenne de chaque chromosome.
+  - Sauvegarde les graphiques dans un dossier dédié.
+- **Usage** : Visualisation de la distribution de la couverture par chromosome[4].
 
 ---
 
 ## Script Python
 
-### 9. `filtrage_vivax.py`
-- **But** : Extraire les séquences chromosomiques spécifiques de P. vivax à partir d’un fichier FASTA.
+### `filtrage_vivax.py`
+- **But** : Extraire uniquement les séquences chromosomiques de P. vivax à partir d’un fichier FASTA.
 - **Fonctionnement** :
-  - Parcourt un fichier FASTA d’entrée.
-  - Sélectionne uniquement les séquences dont l’identifiant contient "NC".
-  - Écrit ces séquences dans un nouveau fichier FASTA.
-- **Usage** : Filtrage des séquences pour analyses ciblées[10].
+  - Parcourt le fichier FASTA d’entrée.
+  - Sélectionne et écrit uniquement les séquences dont l’identifiant contient "NC".
+- **Usage** : Filtrage des séquences pour analyses ciblées sur les chromosomes[5].
 
 ---
 
 ## Remarques
 
-- Pour chaque script, adapte les chemins d’accès selon ton environnement.
-- Consulte les commentaires en tête de chaque script pour plus de détails sur les paramètres et les dépendances éventuelles.
+- Les chemins d’accès et noms de fichiers doivent être adaptés à ton environnement.
+- Pour plus de détails sur les paramètres ou dépendances, consulte les commentaires en tête de chaque script.
