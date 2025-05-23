@@ -1,14 +1,14 @@
-# Identification de Plasmodiums dans des librairies d'ADN ancien
+# 🧬 Identification de *Plasmodium* dans des librairies d’ADN ancien
 
 ## Présentation du projet
 
-Ce projet vise à détecter et caractériser la présence de Plasmodium dans des échantillons d’ADN ancien extraits de restes humains médiévaux, à travers une approche bioinformatique rigoureuse. Il s’inscrit dans le cadre d’un projet tutoré à l’UMR 7206 Éco-anthropologie (MNHN, CNRS, Université Paris Cité), sous la supervision de Céline BON.
+Ce projet a pour objectif la détection et la caractérisation de *Plasmodium* dans des échantillons d’ADN ancien extraits de restes humains médiévaux, à l’aide d’une approche bioinformatique rigoureuse. Il s’inscrit dans le cadre d’un projet tutoré à l’UMR 7206 Éco-anthropologie (MNHN, CNRS, Université Paris Cité), sous la direction de Céline BON.
 
-Les analyses s’appuient sur des séquences issues de sites archéologiques du Bassin parisien (Tremblay-en-France, Villiers-le-Bâcle), séquencées en single-end, et sur des génomes de référence de Plasmodium falciparum et Plasmodium vivax.
+Les analyses s’appuient sur des données issues de sites archéologiques du Bassin parisien (Tremblay-en-France, Villiers-le-Bâcle), séquencées en single-end, en comparaison avec les génomes de référence de *Plasmodium falciparum* et *Plasmodium vivax*.
 
 ---
 
-## Table des matières
+## 🧭 Table des matières
 
 - [Contexte et objectifs](#contexte-et-objectifs)
 - [Matériel et méthodes](#matériel-et-méthodes)
@@ -21,131 +21,135 @@ Les analyses s’appuient sur des séquences issues de sites archéologiques du 
 
 ---
 
-## Contexte et objectifs
+## 🎯 Contexte et objectifs
 
-La paléogénétique permet de retracer l’histoire des maladies infectieuses dans les populations anciennes. L’identification de Plasmodium dans l’ADN ancien est rendue difficile par la fragmentation, la contamination et la faible abondance des séquences cibles. Deux questions guident notre étude :
-1. Peut-on confirmer la présence de Plasmodium dans ces échantillons et différencier l’ADN endogène de l’ADN environnemental ou contaminant ?
-2. Peut-on identifier l’espèce présente (P. falciparum ou P. vivax) et replacer les souches détectées dans un cadre évolutif ?
+La paléogénomique permet de retracer l’histoire des maladies infectieuses au sein des populations anciennes. Cependant, identifier des traces de *Plasmodium* dans de l’ADN dégradé pose plusieurs défis : fragmentation, contamination, et très faible abondance des séquences pathogènes.
 
----
+Notre étude s’articule autour de deux questions centrales :
 
-## Matériel et méthodes
-
-### Matériel
-
-- **Échantillons** : 36 échantillons d’ADN ancien (os/dents), VIe-VIIe siècle, sites de Tremblay-en-France et Villiers-le-Bâcle.
-- **Génomes de référence** : Plasmodium falciparum (GCA_000002765), Plasmodium vivax (GCA_000002415.2), téléchargés sur NCBI.
-- **Séquençage** : librairies Illumina single-end.
-
-### Pipeline d’analyse
-
-1. **Contrôle qualité** : FastQC, AdapterRemoval pour filtrer et nettoyer les séquences.
-2. **Alignement strict** : BWA (aln, samse) sur P. falciparum et P. vivax, choix du génome de référence selon le nombre de hits.
-3. **Nettoyage des génomes** : Script Python pour ne conserver que les chromosomes pertinents de P. vivax.
-4. **Alignement sensible** : BWA-aln avec paramètres adaptés à l’ADN ancien (-I 1024, -n 0.03), filtrage qualité, tri, suppression des doublons.
-5. **Analyse de la couverture** : Samtools (depth, coverage), visualisation sous R (moyenne glissante, par chromosome).
-6. **Validation de l’ancienneté** : MapDamage pour détecter les profils de dégradation caractéristiques.
-7. **(Prévu) Analyse phylogénétique** : GATK, BEAST 2, FigTree (non réalisée par manque de données exploitables).
+1. Peut-on confirmer la présence de *Plasmodium* dans ces échantillons, et distinguer l’ADN authentique des contaminations ?
+2. Peut-on identifier l’espèce détectée (*P. falciparum* ou *P. vivax*) et replacer les souches dans un cadre phylogénétique cohérent ?
 
 ---
 
-## Fonctionnalités et scripts
+## 🧪 Matériel et méthodes
 
-Le projet fournit des scripts pour automatiser chaque étape :
+### Échantillons
 
-### Bash
+- **Origine** : 36 échantillons osseux et dentaires (VIe–VIIe siècle)
+- **Sites** : Tremblay-en-France, Villiers-le-Bâcle (Bassin parisien)
+- **Type de séquençage** : Illumina single-end
 
-- **tview.sh** : Vue alignée textuelle à une position donnée pour plusieurs fichiers BAM.
-- **nb_reads.sh** : Comptage du nombre de lectures dans chaque fichier `.truncated`.
-- **ali_con.sh** : Alignement compétitif sur un génome concaténé (vivax + falciparum).
-- **alignement_strict.sh** : Alignement indépendant sur chaque génome avec filtrage qualité.
-- **alignement2.sh** : Alignement sur P. vivax avec suppression des doublons.
-- **couv.sh** : Calcul de la profondeur et de la couverture de séquençage.
-- **couv_mito.sh** : Calcul spécifique pour l’ADN mitochondrial.
+### Références génomiques
 
-### R
+- *Plasmodium falciparum* (GCA_000002765)
+- *Plasmodium vivax* (GCA_000002415.2)  
+Sources : [NCBI](https://www.ncbi.nlm.nih.gov)
 
-- **graph_prof.r** : Graphiques de profondeur de séquençage (moyenne glissante).
-- **graph_coverage.r** : Graphiques de la profondeur moyenne par chromosome.
+### Pipeline bioinformatique
 
-### Python
-
-- **filtrage_vivax.py** : Extraction des séquences chromosomiques de P. vivax d’un fichier FASTA.
-
-> Une description détaillée de chaque script est disponible dans le fichier `SCRIPTS.md`.
-
----
-
-## Contraintes et limites
-
-- **Qualité et quantité des séquences** : Les analyses sont limitées par la faible quantité d’ADN de Plasmodium détecté après filtrage.
-- **Contamination** : Les génomes de référence publics peuvent contenir des contigs non spécifiques, nécessitant un nettoyage préalable.
-- **Absence de résultats concluants** : Les analyses de couverture et de dommages n’ont pas permis de confirmer la présence de Plasmodium dans les échantillons étudiés.
-- **Calcul intensif** : Certaines étapes requièrent des ressources informatiques importantes.
+1. **Contrôle qualité** : FastQC, AdapterRemoval  
+2. **Alignement strict** : BWA (aln/samse) sur les deux génomes de référence  
+3. **Nettoyage des références** : Script Python pour filtrer les chromosomes pertinents (*P. vivax*)  
+4. **Alignement sensible** : Paramètres optimisés pour l’ADN ancien (`-I 1024 -n 0.03`), filtrage qualité, tri, suppression des doublons  
+5. **Analyse de couverture** : Samtools + visualisation sous R (moyenne glissante par chromosome)  
+6. **Validation de l’ancienneté** : Profils de dommages via MapDamage  
+7. **(Prévu) Analyse phylogénétique** : GATK, BEAST 2, FigTree (non réalisée faute de données exploitables)
 
 ---
 
-## Installation
+## 🧰 Fonctionnalités et scripts
+
+### Scripts Bash
+
+- `tview.sh` : Affichage textuel aligné de fichiers BAM à une position donnée  
+- `nb_reads.sh` : Comptage du nombre de lectures dans les fichiers `.truncated`  
+- `ali_con.sh` : Alignement compétitif sur un génome concaténé (*falciparum* + *vivax*)  
+- `alignement_strict.sh` : Alignement indépendant avec filtrage qualité  
+- `alignement2.sh` : Alignement optimisé sur *P. vivax* avec dédoublonnage  
+- `couv.sh` : Calcul de profondeur et couverture  
+- `couv_mito.sh` : Analyse spécifique de la couverture mitochondriale
+
+### Scripts R
+
+- `graph_prof.r` : Graphiques de profondeur (moyenne glissante)  
+- `graph_coverage.r` : Visualisation de la couverture moyenne par chromosome
+
+### Script Python
+
+- `filtrage_vivax.py` : Extraction des chromosomes pertinents du FASTA *P. vivax*
+
+> 📄 Pour une documentation complète de chaque script, consultez `SCRIPTS.md`.
+
+---
+
+## ⚠️ Contraintes et limites
+
+- **Quantité de signal** : Faible abondance d’ADN parasitaire malgré le filtrage  
+- **Contamination des références** : Présence de contigs non spécifiques dans les génomes publics  
+- **Résultats non concluants** : Aucune preuve formelle de présence de *Plasmodium* dans les échantillons  
+- **Exigences matérielles** : Certaines étapes demandent des ressources de calcul importantes
+
+---
+
+## ⚙️ Installation
 
 ### Prérequis
 
-- Unix/Linux recommandé
-- Outils à installer :
-  - FastQC
-  - AdapterRemoval
-  - BWA
-  - Samtools
-  - MapDamage
-  - GATK
-  - BEAST 2
-  - FigTree
-  - R et RStudio
-  - Python 3
+- Environnement Unix/Linux
+- Outils nécessaires :
+  - `FastQC`, `AdapterRemoval`, `BWA`, `Samtools`, `MapDamage`
+  - `GATK`, `BEAST 2`, `FigTree`
+  - `R` (+ RStudio recommandé)
+  - `Python 3`
 
-### Installation des scripts
+### Installation
 
-Clonez ce dépôt puis rendez les scripts exécutables :
-
+```bash
 git clone https://gitlab.com/ptut-plasmodium/ptut.git
-
 cd ptut
-
 chmod +x *.sh
-
+````
 
 ---
 
-## Utilisation des scripts
+## ▶️ Utilisation des scripts
 
-Chaque script dispose d’un en-tête expliquant ses paramètres et son usage.  
-Consultez `SCRIPTS.md` pour une vue d’ensemble.
+Chaque script Bash ou Python est auto-documenté via un en-tête décrivant ses paramètres et son fonctionnement.
 
-Exemple d’exécution :
+Exemple d’exécution :
 
+```bash
 ./alignement_strict.sh
+```
 
-
----
-
-## Licence
-
-Ce projet (textes et scripts) est placé sous licence **Creative Commons Attribution – Pas d’Utilisation Commerciale 4.0 International (CC BY-NC 4.0)**.
-
-Vous êtes libres de partager et d’adapter ce projet, à condition de créditer les auteurs, de ne pas en faire un usage commercial et d’indiquer si des modifications ont été apportées.  
-Voir [le texte complet de la licence](https://creativecommons.org/licenses/by-nc/4.0/deed.fr).
+Pour un aperçu global, consultez le fichier `SCRIPTS.md`.
 
 ---
 
-## Crédits et remerciements
+## 📄 Licence
 
-**Rédigé par** :  
+Ce projet est mis à disposition sous **Creative Commons Attribution – Pas d’Utilisation Commerciale 4.0 International (CC BY-NC 4.0)**.
+Vous pouvez l’utiliser et le modifier librement à condition de :
+
+* créditer les auteurs ;
+* ne pas en faire un usage commercial ;
+* indiquer toute modification.
+
+👉 [Texte complet de la licence](https://creativecommons.org/licenses/by-nc/4.0/deed.fr)
+
+---
+
+## 👥 Crédits et remerciements
+
+**Réalisé par** :
 Lilith PERROCHON, Guy-Perol ASSOUMANI, Antonin MÉNARD, Florent LE QUELLEC
 
-**Supervisé par** :  
-Céline BON, maîtresse de conférences au Muséum National d’Histoire Naturelle
+**Encadré par** :
+Céline BON — Maîtresse de conférences, Muséum National d’Histoire Naturelle
 
-Nous remercions chaleureusement Céline BON pour son accompagnement, ses conseils et son expertise tout au long du projet. Merci également à l’équipe pédagogique du master pour le soutien matériel et informatique, et à l’ensemble du groupe pour l’investissement et la rigueur collective.
+Nos remerciements les plus sincères à Céline BON pour son accompagnement, ses conseils et son expertise. Merci également à l’équipe pédagogique du master pour le soutien matériel et logistique, et à tous les membres du groupe pour leur investissement et leur professionnalisme.
 
 ---
 
-*Pour plus de détails sur le protocole, les résultats et la discussion scientifique, consultez le rapport complet disponible dans ce dépôt.*
+📘 *Pour plus de détails scientifiques, consultez le rapport complet disponible dans ce dépôt.*
