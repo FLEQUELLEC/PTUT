@@ -107,7 +107,9 @@ Le projet fournit des scripts pour automatiser chaque étape :
 Clonez ce dépôt puis rendez les scripts exécutables :
 
 git clone https://gitlab.com/ptut-plasmodium/ptut.git
+
 cd ptut
+
 chmod +x *.sh
 
 
